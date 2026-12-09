@@ -1,28 +1,63 @@
-# Test 3
+# Activity 3
 
-All Test 3 code is here. Build and run it on the course VM.
+Code for CMSC 421 Activity 3 v4. Build and run it on the course Debian 12 VM.
+Use the student handout for the questions, commands, and evidence to submit.
 
-## Before you open the test
+## Before you begin
 
-    git pull
-    cd test3
-    make
-    sudo apt install -y strace
-    df -h /
+From your class-demos checkout:
 
-`make` must finish with no errors. `df` must show at least 1 GB available.
+```sh
+git pull
+cd test3
+make
+sudo apt install -y strace
+df -h /
+```
 
-## Programs
+`make` must finish without errors or warnings. Check that at least 1 GB of disk
+space is available. Run each program from its folder, following the handout.
 
-| Folder | Program | What it does |
-|---|---|---|
-| A | `append` | appends one 4 KB block to `log.txt` |
-| A | `loop_nosync` | appends 4 KB to `log.txt` 1000 times |
-| A | `loop_fsync` | the same, with `fsync()` after each write |
-| C | `fdshare` | reads `data.txt` through a shared and a separate descriptor, then pauses 180 seconds |
-| D | `frag` | builds `appended.bin` 4 KB at a time, with `fsync()` |
-| F | `readtime` | times a cold and a warm 4 KB `read()` |
+## Files
 
-Questions B, E, and G use only commands from the test.
+```text
+test3/
+├── README.md
+├── Makefile
+├── .gitignore
+├── A/
+│   ├── append.c
+│   ├── loop_nosync.c
+│   └── loop_fsync.c
+├── C/
+│   └── fdshare.c
+├── D/
+│   └── frag.c
+└── F/
+    └── readtime.c
+```
 
-`make clean` removes the programs and the files they create.
+## Questions and programs
+
+| Question | Folder | Program | What it does |
+|---|---|---|---|
+| A | `A` | `append` | Appends one 4 KiB block to `log.txt`. |
+| A | `A` | `loop_nosync` | Appends 1000 blocks without calling `fsync()`. |
+| A | `A` | `loop_fsync` | Appends 1000 blocks, calling `fsync()` after each write. |
+| B | `B` | Shell commands | Creates and inspects names, links, and an open file. Create this folder as directed in the handout. |
+| C | `C` | `fdshare` | Reads through the inherited descriptor and a second open, then pauses for 180 seconds. |
+| D | `D` | `frag` | Grows `appended.bin` one block at a time, writing another file between appends. |
+| E | `F` | `readtime` | Times two reads of the same 4 KiB block at offset 200 MiB. |
+
+Question E uses folder `F`. There are five questions, A through E.
+
+For C, use a second terminal to inspect `/proc` during the pause. Both parent
+reads finish before the pause begins.
+
+For E, follow the handout's cache-drop command before running `readtime`.
+Each timing covers one `read()` and excludes the preceding `lseek()`.
+
+## Cleanup
+
+Save your evidence first. From `test3`, `make clean` removes the executables,
+the generated data files, and folder `B` with its contents.

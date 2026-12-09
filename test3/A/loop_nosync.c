@@ -1,4 +1,4 @@
-/* Question A part 5: 1000 appends of 4 KB, no fsync. */
+/* Question A3: append 1000 blocks without calling fsync(). */
 #include <fcntl.h>
 #include <string.h>
 #include <unistd.h>

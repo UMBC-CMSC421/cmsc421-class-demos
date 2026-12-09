@@ -1,5 +1,5 @@
-/* Question D part 3: build appended.bin 4 KB at a time. Each pass appends
-   one block, writes one block to a separate new file, and forces both to disk. */
+/* Question D3: grow appended.bin one block at a time.
+   Write a separate file between appends and call fsync() on both files. */
 #include <fcntl.h>
 #include <stdio.h>    /* snprintf() */
 #include <string.h>
@@ -9,15 +9,15 @@ int main(void)
 {
     char buf[4096], name[32];
     memset(buf, 'X', sizeof buf);
-    for (int i = 0; i < 1280; i++) {                 /* 1280 x 4 KB = 5 MB */
+    for (int i = 0; i < 1280; i++) {                 /* 1280 blocks of 4 KiB make 5 MiB */
         int fd = open("appended.bin", O_WRONLY | O_CREAT | O_APPEND, 0644);
-        write(fd, buf, sizeof buf);                  /* append 4 KB */
-        fsync(fd);                                   /* force it to disk now */
+        write(fd, buf, sizeof buf);                  /* add one block to appended.bin */
+        fsync(fd);                                   /* wait for this write to be synchronized */
         close(fd);
 
         snprintf(name, sizeof name, "other_%d.txt", i);
         int o = open(name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-        write(o, buf, sizeof buf);                   /* 4 KB to a separate file */
+        write(o, buf, sizeof buf);                   /* put one block in the other file */
         fsync(o);
         close(o);
     }
