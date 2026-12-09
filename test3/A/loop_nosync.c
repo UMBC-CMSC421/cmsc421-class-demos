@@ -1,4 +1,4 @@
-/* Question A3: append 1000 blocks without calling fsync(). */
+//Question A3: append 1000 blocks without calling fsync().
 #include <fcntl.h>
 #include <string.h>
 #include <unistd.h>
