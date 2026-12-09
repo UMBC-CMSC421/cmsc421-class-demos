@@ -1,0 +1,14 @@
+# Built programs
+A/append
+A/loop_nosync
+A/loop_fsync
+C/fdshare
+D/frag
+F/readtime
+# Files the test commands create
+A/log.txt
+B/
+C/data.txt
+D/*.bin
+D/other_*.txt
+F/big.bin

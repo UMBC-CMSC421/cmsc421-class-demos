@@ -16,6 +16,7 @@ of the demo before you build and run it.
 | 9: Main Memory | [chap09_memory_management/](chap09_memory_management/) | Compilation, linking, address binding, and memory-access timing |
 | 10: Virtual Memory | [chap10_virtual_memory/](chap10_virtual_memory/) | Memory limits, demand paging, and copy-on-write |
 | 13: File Systems | [chap13_file_systems/](chap13_file_systems/) | File access, memory mapping, allocation, and free-space tracking |
+| Test 3 | [test3/](test3/) | Programs for Test 3 |
 
 ## Build and run
 
