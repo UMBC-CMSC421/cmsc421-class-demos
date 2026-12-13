@@ -17,6 +17,7 @@ of the demo before you build and run it.
 | 10: Virtual Memory | [chap10_virtual_memory/](chap10_virtual_memory/) | Memory limits, demand paging, and copy-on-write |
 | 13: File Systems | [chap13_file_systems/](chap13_file_systems/) | File access, memory mapping, allocation, and free-space tracking |
 | Activity 3 | [test3/](test3/) | Programs for Activity 3 v4 |
+| 11-15: Storage and File Systems | [chap11-15/](chap11-15/) | Practice activities: buffering and fsync, links, file offsets, extents, and device I/O |
 
 ## Build and run
 

@@ -1,0 +1,10 @@
+# Built programs
+A1/lines
+A3/dupwrite
+# Files the activities create
+A1/out.txt
+A1/*.bin
+A3/*.txt
+A2/
+A4/
+A5/
